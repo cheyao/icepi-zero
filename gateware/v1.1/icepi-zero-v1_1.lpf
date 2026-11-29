@@ -1,5 +1,8 @@
 SYSCONFIG CONFIG_IOVOLTAGE=3.3 COMPRESS_CONFIG=ON MCCLK_FREQ=62 MASTER_SPI_PORT=ENABLE SLAVE_SPI_PORT=DISABLE SLAVE_PARALLEL_PORT=DISABLE;
 
+# Some balls have two names (marked "same ball as ..." on the LOCATE lines). Use only one name of each pair in a design: with both, nextpnr stops with
+# "Cell ... cannot be bound to bel ... since it is already bound".
+
 # Clock
 LOCATE COMP "clk" SITE "M2";
 IOBUF  PORT "clk" IO_TYPE=LVCMOS33 PULLMODE=NONE;
@@ -82,7 +85,7 @@ LOCATE COMP "led[2]" SITE "D14";
 IOBUF  PORT "led[2]" IO_TYPE=LVCMOS33 PULLMODE=DOWN DRIVE=4;
 LOCATE COMP "led[3]" SITE "C13";
 IOBUF  PORT "led[3]" IO_TYPE=LVCMOS33 PULLMODE=DOWN DRIVE=4;
-LOCATE COMP "led[4]" SITE "D13";
+LOCATE COMP "led[4]" SITE "D13"; # same ball as sd_dat[1]
 IOBUF  PORT "led[4]" IO_TYPE=LVCMOS33 PULLMODE=DOWN DRIVE=4;
 
 # Buttons
@@ -123,7 +126,7 @@ IOBUF  PORT "gpdi_hpd" IO_TYPE=LVCMOS33 PULLMODE=NONE;
 # SD Card
 LOCATE COMP "sd_dat[0]" SITE "P14";
 IOBUF  PORT "sd_dat[0]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
-LOCATE COMP "sd_dat[1]" SITE "D13";
+LOCATE COMP "sd_dat[1]" SITE "D13"; # same ball as led[4]
 IOBUF  PORT "sd_dat[1]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
 LOCATE COMP "sd_dat[2]" SITE "M15";
 IOBUF  PORT "sd_dat[2]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;

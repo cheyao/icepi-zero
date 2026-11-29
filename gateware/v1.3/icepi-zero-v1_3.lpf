@@ -4,6 +4,9 @@ SYSCONFIG CONFIG_IOVOLTAGE=3.3 COMPRESS_CONFIG=ON MCCLK_FREQ=62 MASTER_SPI_PORT=
 BLOCK RESETPATHS;
 BLOCK ASYNCPATHS;
 
+# Some balls have two names (marked "same ball as ..." on the LOCATE lines). Use only one name of each pair in a design: with both, nextpnr stops with
+# "Cell ... cannot be bound to bel ... since it is already bound".
+
 # Clock
 LOCATE COMP "clk" SITE "M1";
 IOBUF  PORT "clk" IO_TYPE=LVCMOS33 PULLMODE=NONE;
@@ -20,7 +23,7 @@ LOCATE COMP "usb_dtrn" SITE "L15";
 IOBUF  PORT "usb_dtrn" IO_TYPE=LVCMOS33 DRIVE=4 PULLMODE=DOWN;
 
 # GPIOs
-LOCATE COMP "gpio[0]" SITE "G3"; # 27
+LOCATE COMP "gpio[0]" SITE "G3"; # 27; same ball as pi_led
 IOBUF  PORT "gpio[0]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 LOCATE COMP "gpio[1]" SITE "K3"; # 28
 IOBUF  PORT "gpio[1]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
@@ -36,21 +39,21 @@ LOCATE COMP "gpio[6]" SITE "F3"; # 31
 IOBUF  PORT "gpio[6]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 LOCATE COMP "gpio[7]" SITE "G1"; # 26
 IOBUF  PORT "gpio[7]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "gpio[8]" SITE "H2"; # 24
+LOCATE COMP "gpio[8]" SITE "H2"; # 24; same ball as pi_ce0
 IOBUF  PORT "gpio[8]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "gpio[9]" SITE "J1"; # 21
+LOCATE COMP "gpio[9]" SITE "J1"; # 21; same ball as pi_miso
 IOBUF  PORT "gpio[9]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "gpio[10]" SITE "L2"; # 19
+LOCATE COMP "gpio[10]" SITE "L2"; # 19; same ball as pi_mosi
 IOBUF  PORT "gpio[10]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "gpio[11]" SITE "G2"; # 23
+LOCATE COMP "gpio[11]" SITE "G2"; # 23; same ball as pi_sclk
 IOBUF  PORT "gpio[11]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 LOCATE COMP "gpio[12]" SITE "J3"; # 32
 IOBUF  PORT "gpio[12]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 LOCATE COMP "gpio[13]" SITE "E3"; # 33
 IOBUF  PORT "gpio[13]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "gpio[14]" SITE "P1"; # 8
+LOCATE COMP "gpio[14]" SITE "P1"; # 8; same ball as pi_tx
 IOBUF  PORT "gpio[14]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "gpio[15]" SITE "N1"; # 10
+LOCATE COMP "gpio[15]" SITE "N1"; # 10; same ball as pi_rx
 IOBUF  PORT "gpio[15]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 LOCATE COMP "gpio[16]" SITE "H3"; # 36
 IOBUF  PORT "gpio[16]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
@@ -70,29 +73,29 @@ LOCATE COMP "gpio[23]" SITE "M2"; # 16
 IOBUF  PORT "gpio[23]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 LOCATE COMP "gpio[24]" SITE "L1"; # 18
 IOBUF  PORT "gpio[24]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "gpio[25]" SITE "J2"; # 22
+LOCATE COMP "gpio[25]" SITE "J2"; # 22; same ball as pi_nirq
 IOBUF  PORT "gpio[25]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 LOCATE COMP "gpio[26]" SITE "D4"; # 37
 IOBUF  PORT "gpio[26]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 LOCATE COMP "gpio[27]" SITE "P3"; # 13
 IOBUF  PORT "gpio[27]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 
-LOCATE COMP "pi_rx" SITE "N1";
+LOCATE COMP "pi_rx" SITE "N1"; # same ball as gpio[15]
 IOBUF  PORT "pi_rx" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "pi_tx" SITE "P1";
+LOCATE COMP "pi_tx" SITE "P1"; # same ball as gpio[14]
 IOBUF  PORT "pi_tx" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "pi_led" SITE "G3"; # 27
+LOCATE COMP "pi_led" SITE "G3"; # 27; same ball as gpio[0]
 IOBUF  PORT "pi_led" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 
-LOCATE COMP "pi_miso" SITE "J1";
+LOCATE COMP "pi_miso" SITE "J1"; # same ball as gpio[9]
 IOBUF  PORT "pi_miso" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "pi_mosi" SITE "L2";
+LOCATE COMP "pi_mosi" SITE "L2"; # same ball as gpio[10]
 IOBUF  PORT "pi_mosi" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "pi_sclk" SITE "G2";
+LOCATE COMP "pi_sclk" SITE "G2"; # same ball as gpio[11]
 IOBUF  PORT "pi_sclk" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "pi_ce0" SITE "H2";
+LOCATE COMP "pi_ce0" SITE "H2"; # same ball as gpio[8]
 IOBUF  PORT "pi_ce0" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
-LOCATE COMP "pi_nirq" SITE "J2"; # GPIO 25
+LOCATE COMP "pi_nirq" SITE "J2"; # GPIO 25; same ball as gpio[25]
 IOBUF  PORT "pi_nirq" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
 
 # LEDs
@@ -143,25 +146,25 @@ LOCATE COMP "gpdi_hpd" SITE "L14";
 IOBUF  PORT "gpdi_hpd" IO_TYPE=LVCMOS33 PULLMODE=NONE;
 
 # SD Card
-LOCATE COMP "sd_dat[0]" SITE "P14";
+LOCATE COMP "sd_dat[0]" SITE "P14"; # same ball as sd_miso
 IOBUF  PORT "sd_dat[0]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
 LOCATE COMP "sd_dat[1]" SITE "R14";
 IOBUF  PORT "sd_dat[1]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
 LOCATE COMP "sd_dat[2]" SITE "M15";
 IOBUF  PORT "sd_dat[2]" IO_TYPE=LVCMOS33 PULLMODE=NONE DRIVE=4;
-LOCATE COMP "sd_dat[3]" SITE "M14";
+LOCATE COMP "sd_dat[3]" SITE "M14"; # same ball as sd_csn
 IOBUF  PORT "sd_dat[3]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
 
-LOCATE COMP "sd_miso" SITE "P14";
+LOCATE COMP "sd_miso" SITE "P14"; # same ball as sd_dat[0]
 IOBUF  PORT "sd_miso" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
-LOCATE COMP "sd_mosi" SITE "N16";
+LOCATE COMP "sd_mosi" SITE "N16"; # same ball as sd_cmd
 IOBUF  PORT "sd_mosi" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
-LOCATE COMP "sd_csn" SITE "M14";
+LOCATE COMP "sd_csn" SITE "M14"; # same ball as sd_dat[3]
 IOBUF  PORT "sd_csn" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
 
 LOCATE COMP "sd_clk" SITE "P15";
 IOBUF  PORT "sd_clk" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
-LOCATE COMP "sd_cmd" SITE "N16";
+LOCATE COMP "sd_cmd" SITE "N16"; # same ball as sd_mosi
 IOBUF  PORT "sd_cmd" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
 LOCATE COMP "sd_det" SITE "M16";
 IOBUF  PORT "sd_det" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
